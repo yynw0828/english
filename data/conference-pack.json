@@ -1,0 +1,87 @@
+{
+  "version": "1.0.0",
+  "description": "学会・国際会議向け定型表現集。化学系R&D研究者の発表Q&A・ポスター・レセプション用。",
+  "categories": {
+    "presenting": "発表・自分のストーリーテリング",
+    "qa_buying_time": "質問されて時間を稼ぐ・確認する",
+    "qa_answering": "質問に答える",
+    "qa_pushback": "反論・前提を疑問視する",
+    "qa_unknown": "わからないとき・正直に言うとき",
+    "poster": "ポスターセッションでの導入・対話",
+    "smalltalk": "レセプション・休憩中の雑談",
+    "collaboration": "共同研究・打ち合わせ",
+    "vendor": "装置メーカー・サプライヤー相談",
+    "rebuttal": "査読リバトル・論文レスポンス"
+  },
+  "items": [
+    { "id": "p001", "category": "presenting", "text": "Today I'd like to talk about our recent work on...", "spoken": "Today I'd like tuh talk about_our recent work on...", "ipa": "/təˈdeɪ aɪd laɪk tə tɔːk əˈbaʊɾ aʊr ˈriːsənt wɜːrk ɔn/", "jp": "本日は最近の研究についてお話しします", "patterns": ["to-weak", "flap-getting", "linking"] },
+    { "id": "p002", "category": "presenting", "text": "Let me walk you through the key results.", "spoken": "Lemme walk ya through the key results.", "ipa": "/ˈlɛmi wɔːk jə θruː ðə kiː rɪˈzʌlts/", "jp": "重要な結果をご説明します", "patterns": ["let-me", "you-weak"] },
+    { "id": "p003", "category": "presenting", "text": "To put this in context, ...", "spoken": "Tuh put this_in context, ...", "ipa": "/tə pʊt ðɪs ɪn ˈkɑːntɛkst/", "jp": "背景としては…", "patterns": ["to-weak", "linking"] },
+    { "id": "p004", "category": "presenting", "text": "We hypothesized that...", "spoken": "We hypothesized that...", "ipa": "/wi haɪˈpɑːθəsaɪzd ðæt/", "jp": "我々は〜と仮定しました" },
+    { "id": "p005", "category": "presenting", "text": "Our key finding is that...", "spoken": "Our key findin's that...", "ipa": "/aʊr kiː ˈfaɪndɪnz ðæt/", "jp": "主な発見は〜です", "patterns": ["ing-elision"] },
+    { "id": "p006", "category": "presenting", "text": "To the best of our knowledge, this is the first demonstration of...", "spoken": "Tuh the best_uv_our knowledge, this_is the first demonstration_uv...", "ipa": "/tə ðə bɛst əv aʊr ˈnɑːlɪdʒ ðɪs ɪz ðə fɜːrst ˌdɛmənˈstreɪʃən əv/", "jp": "我々の知る限り、これが初の実証例です", "patterns": ["to-weak", "of-weak", "linking"] },
+    { "id": "p007", "category": "presenting", "text": "I'd like to draw your attention to this slide.", "spoken": "I'd like tuh draw yer attention tuh this slide.", "ipa": "/aɪd laɪk tə drɔː jər əˈtɛnʃən tə ðɪs slaɪd/", "jp": "このスライドにご注目ください", "patterns": ["to-weak"] },
+    { "id": "p008", "category": "presenting", "text": "That brings me to my next point.", "spoken": "That brings me tuh my next point.", "ipa": "/ðæt brɪŋz mi tə maɪ nɛkst pɔɪnt/", "jp": "次のポイントに移ります", "patterns": ["to-weak"] },
+    { "id": "p009", "category": "presenting", "text": "I'm happy to take any questions.", "spoken": "I'm happy tuh take any questions.", "ipa": "/aɪm ˈhæpi tə teɪk ˈɛni ˈkwɛstʃənz/", "jp": "ご質問をお受けします", "patterns": ["to-weak"] },
+    { "id": "p010", "category": "presenting", "text": "I'd be happy to discuss this in more detail offline.", "spoken": "I'd be happy tuh discuss this in more detail offline.", "ipa": "/aɪd bi ˈhæpi tə dɪˈskʌs ðɪs ɪn mɔːr ˈdiːteɪl ˈɔːflaɪn/", "jp": "詳細は別途お話しさせてください", "patterns": ["to-weak"] },
+
+    { "id": "qb001", "category": "qa_buying_time", "text": "That's a great question.", "spoken": "That's_a great question.", "ipa": "/ðæts ə ɡreɪt ˈkwɛstʃən/", "jp": "良いご質問ですね", "patterns": ["linking"] },
+    { "id": "qb002", "category": "qa_buying_time", "text": "Thank you for the question.", "spoken": "Thank ya for the question.", "ipa": "/θæŋk jə fər ðə ˈkwɛstʃən/", "jp": "ご質問ありがとうございます", "patterns": ["you-weak", "for-weak"] },
+    { "id": "qb003", "category": "qa_buying_time", "text": "Let me make sure I understand your question correctly.", "spoken": "Lemme make sure_I understand yer question correctly.", "ipa": "/ˈlɛmi meɪk ʃʊr aɪ ˌʌndərˈstænd jər ˈkwɛstʃən kəˈrɛktli/", "jp": "ご質問を正しく理解しているか確認させてください", "patterns": ["let-me", "linking"] },
+    { "id": "qb004", "category": "qa_buying_time", "text": "If I understand correctly, you're asking...", "spoken": "If_I understand correctly, yer askin'...", "ipa": "/ɪf aɪ ˌʌndərˈstænd kəˈrɛktli jʊr ˈæskɪn/", "jp": "つまり〜ということでよろしいでしょうか", "patterns": ["linking", "ing-elision"] },
+    { "id": "qb005", "category": "qa_buying_time", "text": "Could you repeat the question, please?", "spoken": "Couldja repeat the question, please?", "ipa": "/ˈkʊdʒə rɪˈpiːt ðə ˈkwɛstʃən pliːz/", "jp": "もう一度ご質問いただけますか", "patterns": ["could-you"] },
+    { "id": "qb006", "category": "qa_buying_time", "text": "Let me address that in two parts.", "spoken": "Lemme address that_in two parts.", "ipa": "/ˈlɛmi əˈdrɛs ðæɾ ɪn tuː pɑːrts/", "jp": "二つに分けてお答えします", "patterns": ["let-me", "flap-letter"] },
+    { "id": "qb007", "category": "qa_buying_time", "text": "That's a really important point.", "spoken": "That's_a really important point.", "ipa": "/ðæts ə ˈriːli ɪmˈpɔːrtnt pɔɪnt/", "jp": "それは本当に重要な点です", "patterns": ["linking"] },
+
+    { "id": "qa001", "category": "qa_answering", "text": "We addressed this in two ways.", "spoken": "We addressed this_in two ways.", "ipa": "/wi əˈdrɛst ðɪs ɪn tuː weɪz/", "jp": "二つのアプローチで取り組みました", "patterns": ["linking"] },
+    { "id": "qa002", "category": "qa_answering", "text": "We compared our results with the literature, and we see good agreement.", "spoken": "We compared_our results with the literature, an' we see good agreement.", "ipa": "/wi kəmˈpɛrd aʊr rɪˈzʌlts wɪð ðə ˈlɪtərətʃər ən wi siː ɡʊd əˈɡriːmənt/", "jp": "文献と比較してよく一致しています", "patterns": ["linking", "and-weak"] },
+    { "id": "qa003", "category": "qa_answering", "text": "We ran the experiment three times, and the results were consistent.", "spoken": "We ran the experiment three times, an' the results were consistent.", "ipa": "/wi ræn ði ɪkˈspɛrəmənt θriː taɪmz ən ðə rɪˈzʌlts wər kənˈsɪstənt/", "jp": "3回実験して結果は一貫していました", "patterns": ["and-weak"] },
+    { "id": "qa004", "category": "qa_answering", "text": "The mechanism we propose is consistent with the kinetic data.", "spoken": "The mechanism we propose_is consistent with the kinetic data.", "ipa": "/ðə ˈmɛkənɪzəm wi prəˈpoʊz ɪz kənˈsɪstənt wɪð ðə kɪˈnɛɾɪk ˈdeɪɾə/", "jp": "提案するメカニズムは速度論データと一致しています", "patterns": ["linking", "flap-getting"] },
+    { "id": "qa005", "category": "qa_answering", "text": "We controlled for that by running a blank experiment.", "spoken": "We controlled for that by runnin'_a blank experiment.", "ipa": "/wi kənˈtroʊld fər ðæt baɪ ˈrʌnɪn ə blæŋk ɪkˈspɛrəmənt/", "jp": "ブランク実験でそれをコントロールしました", "patterns": ["for-weak", "ing-elision", "linking"] },
+
+    { "id": "qp001", "category": "qa_pushback", "text": "I respectfully disagree, and here's why.", "spoken": "I respectfully disagree, an' here's why.", "ipa": "/aɪ rɪˈspɛktfəli ˌdɪsəˈɡriː ən hɪrz waɪ/", "jp": "失礼ながら異なる見方をします", "patterns": ["and-weak"] },
+    { "id": "qp002", "category": "qa_pushback", "text": "I see your point, but in our case...", "spoken": "I see yer point, but_in_our case...", "ipa": "/aɪ siː jər pɔɪnt bʌɾ ɪn aʊr keɪs/", "jp": "おっしゃる点は分かりますが、我々のケースでは…", "patterns": ["flap-letter", "linking"] },
+    { "id": "qp003", "category": "qa_pushback", "text": "That's a fair criticism, but we believe...", "spoken": "That's_a fair criticism, but we believe...", "ipa": "/ðæts ə fɛr ˈkrɪɾɪsɪzəm bʌt wi bɪˈliːv/", "jp": "ご指摘はもっともですが、我々は〜と考えます", "patterns": ["linking", "flap-getting"] },
+    { "id": "qp004", "category": "qa_pushback", "text": "We're aware of that limitation, and we're working on it.", "spoken": "We're aware_uv that limitation, an' we're workin' on_it.", "ipa": "/wɪr əˈwɛr əv ðæt ˌlɪmɪˈteɪʃən ən wɪr ˈwɜːrkɪn ɔn ɪt/", "jp": "その限界は認識しており、対応中です", "patterns": ["of-weak", "and-weak", "ing-elision", "linking"] },
+
+    { "id": "qu001", "category": "qa_unknown", "text": "That's a great question — I don't have the answer off the top of my head.", "spoken": "That's_a great question — I don't have the answer_off the top_uv my head.", "ipa": "/ðæts ə ɡreɪt ˈkwɛstʃən aɪ doʊnt hæv ði ˈænsər ɔːf ðə tɑːp əv maɪ hɛd/", "jp": "良い質問ですが、即答できるデータが手元にありません", "patterns": ["linking", "of-weak"] },
+    { "id": "qu002", "category": "qa_unknown", "text": "I'd have to check the data and get back to you.", "spoken": "I'd hafta check the data_an' get back tuh ya.", "ipa": "/aɪd ˈhæftə tʃɛk ðə ˈdeɪɾə ən ɡɛt bæk tə jə/", "jp": "データを確認して後ほどお答えします", "patterns": ["have-to", "and-weak", "to-weak", "you-weak"] },
+    { "id": "qu003", "category": "qa_unknown", "text": "We haven't tested that condition yet, but it's on our list.", "spoken": "We haven' tested that condition yet, but it's on_our list.", "ipa": "/wi ˈhævən ˈtɛstɪd ðæt kənˈdɪʃən jɛt bʌt ɪts ɔn aʊr lɪst/", "jp": "その条件はまだですが、計画にあります", "patterns": ["elision", "linking"] },
+    { "id": "qu004", "category": "qa_unknown", "text": "Let me get back to you on that with the actual numbers.", "spoken": "Lemme get back tuh ya on that with the actual numbers.", "ipa": "/ˈlɛmi ɡɛt bæk tə jə ɔn ðæt wɪð ði ˈæktʃuəl ˈnʌmbərz/", "jp": "正確な数字で後ほどお答えします", "patterns": ["let-me", "to-weak", "you-weak"] },
+
+    { "id": "po001", "category": "poster", "text": "Could I walk you through my poster?", "spoken": "Could_I walk ya through my poster?", "ipa": "/kʊd aɪ wɔːk jə θruː maɪ ˈpoʊstər/", "jp": "ポスターのご説明をしてもよろしいですか？", "patterns": ["linking", "you-weak"] },
+    { "id": "po002", "category": "poster", "text": "Let me know if you'd like me to go deeper into any part.", "spoken": "Lemme know_if you'd like me tuh go deeper into any part.", "ipa": "/ˈlɛmi noʊ ɪf jʊd laɪk mi tə ɡoʊ ˈdiːpər ˈɪntu ˈɛni pɑːrt/", "jp": "詳しく聞きたい部分があれば教えてください", "patterns": ["let-me", "linking", "to-weak"] },
+    { "id": "po003", "category": "poster", "text": "On the left here, we have the synthesis route.", "spoken": "On the left here, we have the synthesis route.", "ipa": "/ɔn ðə lɛft hɪr wi hæv ðə ˈsɪnθəsɪs ruːt/", "jp": "左側が合成経路です" },
+    { "id": "po004", "category": "poster", "text": "Are you working on something similar?", "spoken": "Are ya workin' on somethin' similar?", "ipa": "/ɑːr jə ˈwɜːrkɪn ɔn ˈsʌmθɪn ˈsɪmələr/", "jp": "似たようなことをされてますか？", "patterns": ["you-weak", "ing-elision"] },
+    { "id": "po005", "category": "poster", "text": "Feel free to grab a copy of the handout.", "spoken": "Feel free tuh grab_a copy_uv the handout.", "ipa": "/fiːl friː tə ɡræb ə ˈkɑːpi əv ðə ˈhændaʊt/", "jp": "ハンドアウトをご自由にどうぞ", "patterns": ["to-weak", "linking", "of-weak"] },
+
+    { "id": "sm001", "category": "smalltalk", "text": "Where are you based out of?", "spoken": "Where_are ya based out_uv?", "ipa": "/wɛr ɑːr jə beɪst aʊɾ əv/", "jp": "どちらにご所属ですか？", "patterns": ["you-weak", "flap-letter", "of-weak"] },
+    { "id": "sm002", "category": "smalltalk", "text": "What group are you in?", "spoken": "What group_are ya in?", "ipa": "/wʌt ɡruːp ɑːr jə ɪn/", "jp": "どちらのグループですか？", "patterns": ["you-weak", "linking"] },
+    { "id": "sm003", "category": "smalltalk", "text": "Have you presented yet?", "spoken": "Have ya presented yet?", "ipa": "/həv jə prɪˈzɛntɪd jɛt/", "jp": "発表はもう終わりましたか？", "patterns": ["you-weak"] },
+    { "id": "sm004", "category": "smalltalk", "text": "What did you think of the keynote?", "spoken": "Whaddidja think_uv the keynote?", "ipa": "/ˈwʌɾɪdʒə θɪŋk əv ðə ˈkiːnoʊt/", "jp": "基調講演どうでした？", "patterns": ["did-you", "of-weak"] },
+    { "id": "sm005", "category": "smalltalk", "text": "Are you going to the banquet tonight?", "spoken": "Are ya gonna go tuh the banquet tonight?", "ipa": "/ɑːr jə ˈɡʌnə ɡoʊ tə ðə ˈbæŋkwɪt təˈnaɪt/", "jp": "今夜のバンケットには行かれますか？", "patterns": ["you-weak", "going-to", "to-weak"] },
+    { "id": "sm006", "category": "smalltalk", "text": "Is this your first time at this conference?", "spoken": "Izthis yer first time_at this conference?", "ipa": "/ɪz ðɪs jər fɜːrst taɪm æt ðɪs ˈkɑːnfərəns/", "jp": "この学会は初めてですか？", "patterns": ["linking"] },
+    { "id": "sm007", "category": "smalltalk", "text": "I really enjoyed your talk this morning.", "spoken": "I really enjoyed yer talk this mornin'.", "ipa": "/aɪ ˈriːli ɪnˈdʒɔɪd jər tɔːk ðɪs ˈmɔːrnɪn/", "jp": "今朝のご発表とても面白かったです", "patterns": ["ing-elision"] },
+    { "id": "sm008", "category": "smalltalk", "text": "Your work overlaps a lot with what we're doing.", "spoken": "Yer work overlaps_a lotta with what we're doin'.", "ipa": "/jər wɜːrk ˌoʊvərˈlæps ə ˈlɑːɾə wɪð wʌt wɪr ˈduːɪn/", "jp": "我々の研究と重なる部分が多いですね", "patterns": ["lot-of", "ing-elision"] },
+    { "id": "sm009", "category": "smalltalk", "text": "How long have you been in the field?", "spoken": "How long_have ya been in the field?", "ipa": "/haʊ lɔːŋ həv jə bɪn ɪn ðə fiːld/", "jp": "この分野はどれくらいですか？", "patterns": ["you-weak", "linking"] },
+    { "id": "sm010", "category": "smalltalk", "text": "What got you interested in this area?", "spoken": "What gotcha interested in this area?", "ipa": "/wʌt ˈɡɑːtʃə ˈɪntrəstɪd ɪn ðɪs ˈɛriə/", "jp": "この分野に興味を持ったきっかけは？", "patterns": ["got-you", "linking"] },
+    { "id": "sm011", "category": "smalltalk", "text": "Let's stay in touch.", "spoken": "Let's stay_in touch.", "ipa": "/lɛts steɪ ɪn tʌtʃ/", "jp": "今後ともよろしくお願いします", "patterns": ["linking"] },
+    { "id": "sm012", "category": "smalltalk", "text": "Could I get your email?", "spoken": "Could_I get yer email?", "ipa": "/kʊd aɪ ɡɛt jər ˈiːmeɪl/", "jp": "メールアドレスを教えていただけますか？", "patterns": ["linking"] },
+
+    { "id": "co001", "category": "collaboration", "text": "I think there's an opportunity to collaborate.", "spoken": "I think there's_an opportunity tuh collaborate.", "ipa": "/aɪ θɪŋk ðɛrz ən ˌɑːpərˈtuːnəɾi tə kəˈlæbəreɪt/", "jp": "共同研究の可能性があると思います", "patterns": ["linking", "to-weak", "flap-getting"] },
+    { "id": "co002", "category": "collaboration", "text": "Could you walk me through your protocol?", "spoken": "Couldja walk me through yer protocol?", "ipa": "/ˈkʊdʒə wɔːk mi θruː jər ˈproʊtəkɔːl/", "jp": "プロトコルをご説明いただけますか", "patterns": ["could-you"] },
+    { "id": "co003", "category": "collaboration", "text": "We could share samples and run a comparison.", "spoken": "We could share samples_an' run_a comparison.", "ipa": "/wi kʊd ʃɛr ˈsæmpəlz ən rʌn ə kəmˈpɛrəsən/", "jp": "サンプルを交換して比較できますね", "patterns": ["and-weak", "linking"] },
+    { "id": "co004", "category": "collaboration", "text": "Let's set up a follow-up call.", "spoken": "Let's set_up_a follow-up call.", "ipa": "/lɛts sɛɾ ʌp ə ˈfɑːloʊ ʌp kɔːl/", "jp": "改めて打ち合わせの場を設けましょう", "patterns": ["linking", "flap-getting"] },
+    { "id": "co005", "category": "collaboration", "text": "We're open to NDA if needed.", "spoken": "We're open tuh NDA_if needed.", "ipa": "/wɪr ˈoʊpən tə ɛn diː eɪ ɪf ˈniːdɪd/", "jp": "必要ならNDAも対応可能です", "patterns": ["to-weak", "linking"] },
+
+    { "id": "v001", "category": "vendor", "text": "We're seeing some unexpected behavior with the instrument.", "spoken": "We're seein' some unexpected behavior with the instrument.", "ipa": "/wɪr ˈsiːɪn səm ˌʌnɪkˈspɛktɪd bɪˈheɪvjər wɪð ði ˈɪnstrəmənt/", "jp": "装置で予期しない挙動が出ています", "patterns": ["ing-elision"] },
+    { "id": "v002", "category": "vendor", "text": "Is there a recommended setting for this kind of sample?", "spoken": "Is there_a recommended setting fer this kinda sample?", "ipa": "/ɪz ðɛr ə ˌrɛkəˈmɛndɪd ˈsɛɾɪŋ fər ðɪs ˈkaɪndə ˈsæmpəl/", "jp": "このタイプの試料の推奨設定はありますか？", "patterns": ["linking", "for-weak", "kind-of", "flap-getting"] },
+    { "id": "v003", "category": "vendor", "text": "Could you send the application note?", "spoken": "Couldja send the application note?", "ipa": "/ˈkʊdʒə sɛnd ði ˌæplɪˈkeɪʃən noʊt/", "jp": "アプリケーションノートを送ってもらえますか？", "patterns": ["could-you"] },
+    { "id": "v004", "category": "vendor", "text": "We need to troubleshoot a baseline drift issue.", "spoken": "We need tuh troubleshoot_a baseline drift issue.", "ipa": "/wi niːd tə ˈtrʌbəlʃuːt ə ˈbeɪslaɪn drɪft ˈɪʃuː/", "jp": "ベースラインドリフトのトラブルを解決したいです", "patterns": ["to-weak", "linking"] },
+
+    { "id": "rb001", "category": "rebuttal", "text": "We thank the reviewer for the constructive comments.", "spoken": "We thank the reviewer fer the constructive comments.", "ipa": "/wi θæŋk ðə rɪˈvjuːər fər ðə kənˈstrʌktɪv ˈkɑːmɛnts/", "jp": "建設的なコメントに感謝します", "patterns": ["for-weak"] },
+    { "id": "rb002", "category": "rebuttal", "text": "We respectfully disagree with the reviewer's assessment, and here's why.", "spoken": "We respectfully disagree with the reviewer's assessment, an' here's why.", "ipa": "/wi rɪˈspɛktfəli ˌdɪsəˈɡriː wɪð ðə rɪˈvjuːərz əˈsɛsmənt ən hɪrz waɪ/", "jp": "査読者の評価には敬意を払いつつ異なる立場です", "patterns": ["and-weak"] },
+    { "id": "rb003", "category": "rebuttal", "text": "We have addressed this point by adding a new figure (Figure 3).", "spoken": "We have addressed this point by addin'_a new figure.", "ipa": "/wi həv əˈdrɛst ðɪs pɔɪnt baɪ ˈædɪn ə nuː ˈfɪɡjər/", "jp": "新しい図を追加することで対応しました", "patterns": ["ing-elision", "linking"] },
+    { "id": "rb004", "category": "rebuttal", "text": "We have clarified this in the revised manuscript.", "spoken": "We have clarified this in the revised manuscript.", "ipa": "/wi həv ˈklɛrəfaɪd ðɪs ɪn ðə rɪˈvaɪzd ˈmænjəskrɪpt/", "jp": "改訂版でこの点を明確にしました" }
+  ]
+}

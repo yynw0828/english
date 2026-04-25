@@ -1,0 +1,56 @@
+{
+  "version": "1.0.0",
+  "description": "汎用英会話・出張・旅行の例文集。リエゾン注釈付き。",
+  "items": [
+    { "id": "g001", "category": "greeting", "text": "What are you up to?", "spoken": "Whaddaya up to?", "ipa": "/ˈwʌɾəjə ʌp tə/", "jp": "最近どう？", "patterns": ["what-are-you", "to-weak"] },
+    { "id": "g002", "category": "greeting", "text": "How's it going?", "spoken": "How's_it goin'?", "ipa": "/haʊz ɪt ˈɡoʊɪn/", "jp": "調子どう？", "patterns": ["linking", "ing-elision"] },
+    { "id": "g003", "category": "greeting", "text": "Long time no see.", "spoken": "Long time no see.", "ipa": "/lɔːŋ taɪm noʊ siː/", "jp": "久しぶり" },
+    { "id": "g004", "category": "greeting", "text": "Did you have a good weekend?", "spoken": "Didja have_a good weekend?", "ipa": "/ˈdɪdʒə hæv ə ɡʊd ˈwiːkənd/", "jp": "週末はどうだった？", "patterns": ["did-you", "linking"] },
+    { "id": "g005", "category": "greeting", "text": "What have you been up to lately?", "spoken": "What've ya been up tuh lately?", "ipa": "/ˈwʌt əv jə bɪn ʌp tə ˈleɪtli/", "jp": "最近何してた？", "patterns": ["you-weak", "to-weak"] },
+    { "id": "g006", "category": "greeting", "text": "Nice to meet you.", "spoken": "Nice tuh meechu.", "ipa": "/naɪs tə ˈmiːtʃə/", "jp": "はじめまして", "patterns": ["to-weak"] },
+    { "id": "g007", "category": "greeting", "text": "I've been meaning to call you.", "spoken": "I've been meanin' tuh call ya.", "ipa": "/aɪv bɪn ˈmiːnɪn tə kɔːl jə/", "jp": "電話しようと思ってたんだ", "patterns": ["ing-elision", "to-weak", "you-weak"] },
+    { "id": "g008", "category": "greeting", "text": "Catch you later.", "spoken": "Catchya later.", "ipa": "/ˈkætʃə ˈleɪɾər/", "jp": "またあとでね", "patterns": ["flap-letter"] },
+
+    { "id": "t001", "category": "travel", "text": "Could you tell me where the gate is?", "spoken": "Couldja tell me where the gate is?", "ipa": "/ˈkʊdʒə tɛl mi wɛr ðə ɡeɪt ɪz/", "jp": "ゲートはどこですか？", "patterns": ["could-you"] },
+    { "id": "t002", "category": "travel", "text": "I'd like to check in, please.", "spoken": "I'd like tuh check_in, please.", "ipa": "/aɪd laɪk tə tʃɛk ɪn pliːz/", "jp": "チェックインしたいのですが", "patterns": ["to-weak", "linking"] },
+    { "id": "t003", "category": "travel", "text": "Do you have any water?", "spoken": "D'ya have any wadder?", "ipa": "/dʒə hæv ˈɛni ˈwɔːɾər/", "jp": "お水はありますか？", "patterns": ["do-you", "flap-water"] },
+    { "id": "t004", "category": "travel", "text": "Where is the nearest restroom?", "spoken": "Where's the nearest restroom?", "ipa": "/wɛrz ðə ˈnɪrəst ˈrɛstruːm/", "jp": "一番近いトイレは？" },
+    { "id": "t005", "category": "travel", "text": "How much does it cost?", "spoken": "How much duzzit cost?", "ipa": "/haʊ mʌtʃ ˈdʌzɪt kɔːst/", "jp": "いくらですか？", "patterns": ["linking"] },
+    { "id": "t006", "category": "travel", "text": "I'm just looking, thanks.", "spoken": "I'm jus' lookin', thanks.", "ipa": "/aɪm dʒəs ˈlʊkɪn θæŋks/", "jp": "見ているだけです", "patterns": ["ing-elision"] },
+    { "id": "t007", "category": "travel", "text": "Can I get a coffee, please?", "spoken": "Can_I get_a coffee, please?", "ipa": "/kən aɪ ˈɡɛɾ ə ˈkɔːfi pliːz/", "jp": "コーヒーをください", "patterns": ["linking", "flap-getting"] },
+    { "id": "t008", "category": "travel", "text": "I'd like to make a reservation.", "spoken": "I'd like tuh make_a reservation.", "ipa": "/aɪd laɪk tə meɪk ə ˌrɛzərˈveɪʃən/", "jp": "予約をしたいのですが", "patterns": ["to-weak", "linking"] },
+    { "id": "t009", "category": "travel", "text": "Could I have the bill, please?", "spoken": "Could_I have the bill, please?", "ipa": "/kʊd aɪ hæv ðə bɪl pliːz/", "jp": "お会計をお願いします", "patterns": ["linking"] },
+    { "id": "t010", "category": "travel", "text": "Is it walking distance?", "spoken": "Izit walkin' distance?", "ipa": "/ˈɪzɪt ˈwɔːkɪn ˈdɪstəns/", "jp": "歩いていける距離ですか？", "patterns": ["linking", "ing-elision"] },
+
+    { "id": "w001", "category": "work", "text": "Let me get back to you on that.", "spoken": "Lemme get back tuh ya on that.", "ipa": "/ˈlɛmi ɡɛt bæk tə jə ɔn ðæt/", "jp": "それは折り返します", "patterns": ["let-me", "to-weak", "you-weak"] },
+    { "id": "w002", "category": "work", "text": "I'll have to think about it.", "spoken": "I'll hafta think about it.", "ipa": "/aɪl ˈhæftə θɪŋk əˈbaʊɾ ɪt/", "jp": "考えてみます", "patterns": ["have-to", "linking"] },
+    { "id": "w003", "category": "work", "text": "What do you think?", "spoken": "Whaddaya think?", "ipa": "/ˈwʌɾəjə θɪŋk/", "jp": "どう思いますか？", "patterns": ["what-are-you"] },
+    { "id": "w004", "category": "work", "text": "Could you send me the file?", "spoken": "Couldja send me the file?", "ipa": "/ˈkʊdʒə sɛnd mi ðə faɪl/", "jp": "ファイルを送ってもらえますか？", "patterns": ["could-you"] },
+    { "id": "w005", "category": "work", "text": "I want to follow up on our discussion.", "spoken": "I wanna follow_up on our discussion.", "ipa": "/aɪ ˈwɑːnə ˈfɑːloʊ ʌp ɔn aʊr dɪˈskʌʃən/", "jp": "先日の話の続きを", "patterns": ["want-to", "linking"] },
+    { "id": "w006", "category": "work", "text": "I'm going to take a look at it.", "spoken": "I'm gonna take_a look_at it.", "ipa": "/aɪm ˈɡʌnə teɪk ə lʊk æt ɪt/", "jp": "確認してみます", "patterns": ["going-to", "linking"] },
+    { "id": "w007", "category": "work", "text": "Got it, thanks for letting me know.", "spoken": "Got_it, thanks for lettin' me know.", "ipa": "/ˈɡɑːɾɪt θæŋks fər ˈlɛɾɪn mi noʊ/", "jp": "了解、教えてくれてありがとう", "patterns": ["flap-getting", "ing-elision", "for-weak"] },
+    { "id": "w008", "category": "work", "text": "Sorry for the delay.", "spoken": "Sorry fer the delay.", "ipa": "/ˈsɑːri fər ðə dɪˈleɪ/", "jp": "返信遅れてすみません", "patterns": ["for-weak"] },
+    { "id": "w009", "category": "work", "text": "Let's set up a meeting.", "spoken": "Let's set_up_a meeting.", "ipa": "/lɛts sɛɾ ʌp ə ˈmiːɾɪŋ/", "jp": "ミーティングを設定しましょう", "patterns": ["linking", "flap-getting"] },
+    { "id": "w010", "category": "work", "text": "I'll get on it right away.", "spoken": "I'll get_on it right away.", "ipa": "/aɪl ɡɛɾ ɔn ɪt raɪɾ əˈweɪ/", "jp": "すぐに取りかかります", "patterns": ["flap-getting", "linking"] },
+
+    { "id": "r001", "category": "restaurant", "text": "What would you recommend?", "spoken": "What wouldja recommend?", "ipa": "/wʌt ˈwʊdʒə ˌrɛkəˈmɛnd/", "jp": "おすすめは何ですか？", "patterns": ["would-you"] },
+    { "id": "r002", "category": "restaurant", "text": "I'll have the same.", "spoken": "I'll have the same.", "ipa": "/aɪl hæv ðə seɪm/", "jp": "同じものを" },
+    { "id": "r003", "category": "restaurant", "text": "Could we get the check, please?", "spoken": "Could we get the check, please?", "ipa": "/kʊd wi ɡɛt ðə tʃɛk pliːz/", "jp": "お会計お願いします" },
+    { "id": "r004", "category": "restaurant", "text": "Is this gluten-free?", "spoken": "Izthis gluten-free?", "ipa": "/ɪz ðɪs ˈɡluːtən friː/", "jp": "これはグルテンフリーですか？", "patterns": ["linking"] },
+    { "id": "r005", "category": "restaurant", "text": "Can you split the bill?", "spoken": "Can ya split the bill?", "ipa": "/kən jə splɪt ðə bɪl/", "jp": "別会計にできますか？", "patterns": ["you-weak"] },
+    { "id": "r006", "category": "restaurant", "text": "I'd like a table for two.", "spoken": "I'd like_a table fer two.", "ipa": "/aɪd laɪk ə ˈteɪbl̩ fər tuː/", "jp": "2名でお願いします", "patterns": ["linking", "for-weak"] },
+
+    { "id": "d001", "category": "directions", "text": "Could you tell me how to get there?", "spoken": "Couldja tell me how tuh get there?", "ipa": "/ˈkʊdʒə tɛl mi haʊ tə ɡɛt ðɛr/", "jp": "そこへの行き方を教えてください", "patterns": ["could-you", "to-weak"] },
+    { "id": "d002", "category": "directions", "text": "Is it far from here?", "spoken": "Izit far from here?", "ipa": "/ˈɪzɪt fɑːr frəm hɪr/", "jp": "ここから遠いですか？", "patterns": ["linking"] },
+    { "id": "d003", "category": "directions", "text": "Take a left at the next intersection.", "spoken": "Take_a left_at the next intersection.", "ipa": "/teɪk ə lɛft æt ðə nɛkst ˌɪntərˈsɛkʃən/", "jp": "次の交差点を左へ", "patterns": ["linking"] },
+    { "id": "d004", "category": "directions", "text": "It's just around the corner.", "spoken": "It's jus' around the corner.", "ipa": "/ɪts dʒəs əˈraʊnd ðə ˈkɔːrnər/", "jp": "すぐそこです", "patterns": ["elision"] },
+
+    { "id": "s001", "category": "smalltalk", "text": "Where are you from?", "spoken": "Where_are_ya from?", "ipa": "/wɛr ər jə frəm/", "jp": "どちらのご出身ですか？", "patterns": ["you-weak"] },
+    { "id": "s002", "category": "smalltalk", "text": "What do you do for a living?", "spoken": "Whaddaya do fer_a livin'?", "ipa": "/ˈwʌɾəjə du fər ə ˈlɪvɪn/", "jp": "お仕事は何を？", "patterns": ["what-are-you", "for-weak", "linking", "ing-elision"] },
+    { "id": "s003", "category": "smalltalk", "text": "How long have you been in town?", "spoken": "How long_have_ya been_in town?", "ipa": "/haʊ lɔːŋ həv jə bɪn ɪn taʊn/", "jp": "こちらに来てどれくらいですか？", "patterns": ["you-weak", "linking"] },
+    { "id": "s004", "category": "smalltalk", "text": "What brings you here?", "spoken": "What brings ya here?", "ipa": "/wʌt brɪŋz jə hɪr/", "jp": "ここには何のご用件で？", "patterns": ["you-weak"] },
+    { "id": "s005", "category": "smalltalk", "text": "Have you been here before?", "spoken": "Have ya been here before?", "ipa": "/həv jə bɪn hɪr bɪˈfɔːr/", "jp": "ここに来たことはありますか？", "patterns": ["you-weak"] },
+    { "id": "s006", "category": "smalltalk", "text": "I'm sorry, could you say that again?", "spoken": "I'm sorry, couldja say that_again?", "ipa": "/aɪm ˈsɑːri ˈkʊdʒə seɪ ðæɾ əˈɡɛn/", "jp": "もう一度お願いします", "patterns": ["could-you", "flap-letter", "linking"] },
+    { "id": "s007", "category": "smalltalk", "text": "I didn't quite catch that.", "spoken": "I didn' quite catch that.", "ipa": "/aɪ ˈdɪdn̩ kwaɪt kætʃ ðæt/", "jp": "うまく聞き取れませんでした", "patterns": ["elision"] }
+  ]
+}

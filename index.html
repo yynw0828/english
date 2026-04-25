@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0f1a2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="英語没入">
+<link rel="manifest" href="manifest.webmanifest">
+<title>AI英語イマージョン</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#0f1a2e;--card:#1a2845;--card-2:#243556;--text:#fff;--sub:#94a3b8;
+  --primary:#3b82f6;--primary-hover:#2563eb;--accent:#7c3aed;--success:#10b981;
+  --warning:#f59e0b;--danger:#ef4444;--border:rgba(255,255,255,.08);
+  --radius:12px;--radius-lg:18px;
+  --safe-top:env(safe-area-inset-top,0);--safe-bot:env(safe-area-inset-bottom,0);
+}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;line-height:1.5;font-size:16px;display:flex;flex-direction:column;padding-top:var(--safe-top);padding-bottom:var(--safe-bot)}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,textarea,select{font-family:inherit;font-size:16px}
+
+/* Top bar */
+.topbar{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:rgba(0,0,0,.25);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.topbar h1{font-size:.95rem;font-weight:600;letter-spacing:.02em}
+.topbar .status{font-size:.7rem;color:var(--sub);display:flex;gap:6px;align-items:center}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--sub)}
+.dot.active{background:var(--success)}
+.dot.api-on{background:var(--accent)}
+
+/* Tabs */
+.tabs{flex-shrink:0;display:flex;background:rgba(0,0,0,.2);border-bottom:1px solid var(--border);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tabs button{flex:1;min-width:fit-content;padding:14px 12px;font-size:.85rem;color:var(--sub);font-weight:500;border-bottom:3px solid transparent;white-space:nowrap;transition:.15s}
+.tabs button.active{color:var(--text);border-bottom-color:var(--primary)}
+
+/* Views */
+.view{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px;display:none}
+.view.active{display:block}
+
+/* Cards */
+.card{background:var(--card);border-radius:var(--radius);padding:16px;margin-bottom:14px;border:1px solid var(--border)}
+.card h2{font-size:1rem;margin-bottom:10px;font-weight:600}
+.card .muted{color:var(--sub);font-size:.8rem;margin-bottom:8px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 18px;background:var(--primary);color:#fff;border-radius:var(--radius);font-size:.95rem;font-weight:600;transition:.15s;min-height:48px}
+.btn:hover{background:var(--primary-hover)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-secondary{background:var(--card-2)}
+.btn-secondary:hover{background:#2f4470}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--text)}
+.btn-success{background:var(--success)}
+.btn-danger{background:var(--danger)}
+.btn-block{width:100%}
+.btn-huge{padding:24px;font-size:1.2rem;min-height:80px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.btn-row .btn{flex:1;min-width:0}
+
+/* Form */
+.form-group{margin-bottom:14px}
+label{display:block;font-size:.8rem;color:var(--sub);margin-bottom:6px}
+input[type=text],input[type=password],textarea,select{width:100%;padding:12px 14px;background:var(--card-2);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);outline:none;transition:.15s}
+input:focus,textarea:focus,select:focus{border-color:var(--primary)}
+textarea{resize:vertical;min-height:80px}
+
+/* Analysis result */
+.analysis-result{background:var(--card-2);border-radius:var(--radius);padding:14px;margin-top:10px}
+.analysis-original{font-size:1.05rem;font-weight:500;margin-bottom:6px}
+.analysis-spoken{font-size:1.3rem;font-weight:600;color:var(--success);margin-bottom:6px;line-height:1.4}
+.analysis-ipa{font-size:.85rem;color:var(--sub);font-family:"Consolas","Menlo",monospace;margin-bottom:10px}
+.rule-chip{display:inline-block;padding:4px 10px;background:rgba(124,58,237,.2);border:1px solid rgba(124,58,237,.4);border-radius:20px;font-size:.7rem;margin:2px 4px 2px 0;color:#c4b5fd}
+.rule-list{margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+.rule-item{padding:8px 0;font-size:.8rem;color:var(--sub)}
+.rule-item strong{color:var(--text)}
+
+/* Drill mode */
+.drill-display{background:var(--card);border-radius:var(--radius-lg);padding:24px;text-align:center;margin-bottom:14px;min-height:200px;display:flex;flex-direction:column;justify-content:center}
+.drill-display .text{font-size:1.6rem;font-weight:600;line-height:1.4;margin-bottom:12px;word-wrap:break-word}
+.drill-display .spoken{font-size:1.1rem;color:var(--success);margin-bottom:8px}
+.drill-display .ipa{font-size:.85rem;color:var(--sub);font-family:"Consolas","Menlo",monospace}
+.drill-display .jp{font-size:.85rem;color:var(--sub);margin-top:10px}
+.drill-progress{display:flex;justify-content:space-between;color:var(--sub);font-size:.8rem;margin-bottom:10px}
+.drill-progress-bar{height:4px;background:var(--card-2);border-radius:2px;margin-bottom:14px;overflow:hidden}
+.drill-progress-bar .fill{height:100%;background:var(--primary);transition:width .3s}
+.speed-row{display:flex;gap:6px;margin-top:8px;justify-content:center}
+.speed-btn{padding:8px 14px;font-size:.85rem;background:var(--card-2);border-radius:8px;color:var(--sub)}
+.speed-btn.active{background:var(--primary);color:#fff}
+
+/* Voice command status */
+.voice-status{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--card-2);border-radius:var(--radius);margin-bottom:10px;font-size:.8rem;color:var(--sub)}
+.voice-status.listening{background:rgba(16,185,129,.15);color:#6ee7b7}
+.voice-status .pulse{width:8px;height:8px;border-radius:50%;background:var(--sub)}
+.voice-status.listening .pulse{background:var(--success);animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+
+/* Categories */
+.cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.cat-card{padding:14px 12px;background:var(--card-2);border-radius:var(--radius);text-align:left;font-size:.85rem;font-weight:500;border:1px solid transparent;transition:.15s}
+.cat-card:active{transform:scale(.97)}
+.cat-card.selected{background:var(--primary);border-color:#fff}
+.cat-card .count{display:block;font-size:.7rem;color:var(--sub);margin-top:2px}
+
+/* Stats */
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.stat-card{padding:14px;background:var(--card-2);border-radius:var(--radius);text-align:center}
+.stat-card .num{font-size:1.6rem;font-weight:700;color:var(--primary)}
+.stat-card .lbl{font-size:.75rem;color:var(--sub);margin-top:4px}
+
+/* Weakness list */
+.weakness-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);font-size:.85rem}
+.weakness-row:last-child{border-bottom:none}
+.weakness-row .pat{color:var(--text);font-weight:500}
+.weakness-row .cnt{color:var(--warning);font-size:.8rem}
+
+/* Driving mode */
+.driving-mode .view:not(.driving-active){display:none!important}
+.driving-mode .tabs{display:none}
+.driving-mode .topbar h1{color:var(--success)}
+.driving-mode .drill-display .text{font-size:2.2rem}
+.driving-mode .btn-huge{font-size:1.5rem;min-height:120px}
+
+/* Glossary */
+.term-row{padding:12px 0;border-bottom:1px solid var(--border)}
+.term-row:last-child{border-bottom:none}
+.term-row .t{font-size:1rem;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.term-row .t button{font-size:.7rem;padding:4px 10px;background:var(--card-2);border-radius:6px;color:var(--sub)}
+.term-row .ipa{font-size:.8rem;color:var(--success);font-family:"Consolas","Menlo",monospace;margin-top:2px}
+.term-row .jp{font-size:.8rem;color:var(--sub);margin-top:2px}
+.term-row .tip{font-size:.75rem;color:var(--warning);margin-top:4px}
+
+/* Toast */
+.toast{position:fixed;bottom:calc(20px + var(--safe-bot));left:50%;transform:translateX(-50%);background:var(--card-2);padding:12px 20px;border-radius:24px;font-size:.85rem;box-shadow:0 8px 24px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s;z-index:1000;border:1px solid var(--border)}
+.toast.show{opacity:1}
+
+/* API key input */
+.api-key-input{display:flex;gap:6px}
+.api-key-input input{flex:1}
+
+/* Hide on small */
+@media(max-width:380px){
+  .tabs button{font-size:.78rem;padding:12px 8px}
+  .drill-display .text{font-size:1.35rem}
+}
+
+/* Larger touch zones in driving */
+.touch-larger button{min-height:60px}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1 id="appTitle">🎧 AI英語イマージョン</h1>
+  <div class="status">
+    <span class="dot" id="apiDot"></span><span id="apiLabel">無料モード</span>
+  </div>
+</div>
+
+<div class="tabs" id="tabs">
+  <button class="tab-btn active" data-view="drill">🚗 ドリル</button>
+  <button class="tab-btn" data-view="analyze">🔍 解析</button>
+  <button class="tab-btn" data-view="shadow">🎤 シャドー</button>
+  <button class="tab-btn" data-view="glossary">⚗️ 語彙</button>
+  <button class="tab-btn" data-view="dashboard">📊 弱点</button>
+  <button class="tab-btn" data-view="settings">⚙️</button>
+</div>
+
+<!-- DRILL VIEW -->
+<div class="view active" id="view-drill" data-view-name="drill">
+  <div id="drillSetup">
+    <div class="card">
+      <h2>カテゴリを選んで30分ドリル</h2>
+      <p class="muted">選んだカテゴリの例文をシャッフル再生。運転中はハンズフリーモードを推奨。</p>
+      <div class="cat-grid" id="categoryGrid"></div>
+    </div>
+    <button class="btn btn-block btn-huge" id="startDrillBtn" disabled>▶ ドリル開始</button>
+    <button class="btn btn-block btn-ghost" id="startDrillHandsfreeBtn" disabled style="margin-top:8px">🚗 ハンズフリーモードで開始</button>
+  </div>
+
+  <div id="drillActive" style="display:none">
+    <div class="drill-progress">
+      <span id="drillProgressText">1 / 30</span>
+      <span id="drillElapsed">0:00</span>
+    </div>
+    <div class="drill-progress-bar"><div class="fill" id="drillProgressFill"></div></div>
+
+    <div class="drill-display">
+      <div class="text" id="drillText">—</div>
+      <div class="spoken" id="drillSpoken"></div>
+      <div class="ipa" id="drillIpa"></div>
+      <div class="jp" id="drillJp"></div>
+    </div>
+
+    <div class="voice-status" id="voiceStatus" style="display:none">
+      <span class="pulse"></span>
+      <span id="voiceStatusText">音声コマンド: next / repeat / slower / stop</span>
+    </div>
+
+    <button class="btn btn-block btn-huge" id="drillPlayPauseBtn">⏸ 一時停止</button>
+    <div class="btn-row" style="margin-top:8px">
+      <button class="btn btn-secondary" id="drillPrevBtn">⏪ 前へ</button>
+      <button class="btn btn-secondary" id="drillRepeatBtn">🔁 もう一度</button>
+      <button class="btn btn-secondary" id="drillNextBtn">⏩ 次へ</button>
+    </div>
+    <div class="speed-row">
+      <button class="speed-btn" data-speed="0.7">0.7x</button>
+      <button class="speed-btn" data-speed="0.85">0.85x</button>
+      <button class="speed-btn active" data-speed="1.0">1.0x</button>
+      <button class="speed-btn" data-speed="1.15">1.15x</button>
+    </div>
+    <button class="btn btn-block btn-ghost" id="drillStopBtn" style="margin-top:14px">■ 終了</button>
+  </div>
+</div>
+
+<!-- ANALYZE VIEW -->
+<div class="view" id="view-analyze" data-view-name="analyze">
+  <div class="card">
+    <h2>音変化を解析</h2>
+    <p class="muted">英文を入力すると、実際の発音とリエゾンを表示します。</p>
+    <div class="form-group">
+      <textarea id="analyzeInput" placeholder="例: Did you have a good weekend?"></textarea>
+    </div>
+    <button class="btn btn-block" id="analyzeBtn">🔍 解析する</button>
+    <button class="btn btn-block btn-ghost" id="speakAnalyzedBtn" style="margin-top:8px;display:none">🔊 発音を聞く</button>
+    <div id="analyzeResult"></div>
+  </div>
+</div>
+
+<!-- SHADOWING VIEW -->
+<div class="view" id="view-shadow" data-view-name="shadow">
+  <div class="card">
+    <h2>シャドーイング</h2>
+    <p class="muted">流れる英語を真似して発音。AIが正答と差分を採点します。停車時に推奨。</p>
+    <div class="form-group">
+      <select id="shadowCategory">
+        <option value="">— カテゴリ未選択 —</option>
+      </select>
+    </div>
+    <div class="drill-display" style="min-height:160px" id="shadowDisplay">
+      <div class="text" id="shadowText">カテゴリを選んで開始</div>
+      <div class="spoken" id="shadowSpoken"></div>
+      <div class="jp" id="shadowJp"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-secondary" id="shadowPlayBtn">🔊 再生</button>
+      <button class="btn btn-success" id="shadowRecordBtn">🎤 録音</button>
+    </div>
+    <div id="shadowResult" style="margin-top:14px"></div>
+    <button class="btn btn-block btn-ghost" id="shadowNextBtn" style="margin-top:8px">➡️ 次の文</button>
+  </div>
+</div>
+
+<!-- GLOSSARY VIEW -->
+<div class="view" id="view-glossary" data-view-name="glossary">
+  <div class="card">
+    <h2>化学・材料系の発音注意リスト</h2>
+    <p class="muted">学会で使う用語の発音とIPA。タップで読み上げ。</p>
+    <input type="text" id="glossarySearch" placeholder="🔎 検索 (例: catalyst, dispersion)">
+    <div id="glossaryList" style="margin-top:10px"></div>
+  </div>
+</div>
+
+<!-- DASHBOARD VIEW -->
+<div class="view" id="view-dashboard" data-view-name="dashboard">
+  <div class="card">
+    <h2>📊 学習ダッシュボード</h2>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="num" id="statTotal">0</div><div class="lbl">累計練習文数</div></div>
+      <div class="stat-card"><div class="num" id="statStreak">0</div><div class="lbl">連続日数</div></div>
+      <div class="stat-card"><div class="num" id="statMinutes">0</div><div class="lbl">今日の学習(分)</div></div>
+      <div class="stat-card"><div class="num" id="statAccuracy">—</div><div class="lbl">シャドーイング精度</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>苦手な音変化パターン</h2>
+    <p class="muted">解析した英文・シャドーイング結果から自動集計。出現頻度順。</p>
+    <div id="weaknessList"></div>
+  </div>
+  <div class="card">
+    <h2>履歴</h2>
+    <button class="btn btn-block btn-ghost" id="exportLogBtn">⬇️ JSONエクスポート</button>
+    <button class="btn btn-block btn-danger" id="resetLogBtn" style="margin-top:8px">🗑️ 履歴をリセット</button>
+  </div>
+</div>
+
+<!-- SETTINGS VIEW -->
+<div class="view" id="view-settings" data-view-name="settings">
+  <div class="card">
+    <h2>🔑 Anthropic APIキー（任意）</h2>
+    <p class="muted">設定するとAI会話コーチ・高精度解析が有効になります。未設定でも基本機能はすべて使えます。月数百円〜千円程度の見込み。</p>
+    <div class="form-group">
+      <label>APIキー (sk-ant-...)</label>
+      <div class="api-key-input">
+        <input type="password" id="apiKeyInput" placeholder="sk-ant-...">
+        <button class="btn btn-secondary" id="saveApiKeyBtn">保存</button>
+      </div>
+    </div>
+    <button class="btn btn-block btn-ghost" id="clearApiKeyBtn">キーを削除</button>
+  </div>
+
+  <div class="card">
+    <h2>🎙️ 音声設定</h2>
+    <div class="form-group">
+      <label>TTS音声 (英語)</label>
+      <select id="voiceSelect"></select>
+    </div>
+    <div class="form-group">
+      <label>標準再生速度</label>
+      <select id="defaultSpeedSelect">
+        <option value="0.85">0.85x</option>
+        <option value="1.0" selected>1.0x</option>
+        <option value="1.15">1.15x</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>シャドーイング待機秒</label>
+      <input type="text" id="shadowDelay" value="3" inputmode="numeric">
+    </div>
+    <button class="btn btn-block btn-secondary" id="testVoiceBtn">🔊 音声テスト</button>
+  </div>
+
+  <div class="card">
+    <h2>🚗 ハンズフリー設定</h2>
+    <div class="form-group">
+      <label>音声コマンド (運転中)</label>
+      <p class="muted" style="margin:0">next / repeat / slower / faster / stop</p>
+    </div>
+    <div class="form-group">
+      <label>運転中の自動連続再生</label>
+      <select id="autoAdvanceSelect">
+        <option value="3000" selected>3秒待ってから次へ</option>
+        <option value="5000">5秒待ってから次へ</option>
+        <option value="2000">2秒待ってから次へ</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>ℹ️ アプリ情報</h2>
+    <p class="muted">Version 1.0.0 (Phase 1)</p>
+    <p class="muted">音変化辞書: <span id="rulesCount">—</span> ルール</p>
+    <p class="muted">汎用例文: <span id="starterCount">—</span> 文 / 学会例文: <span id="conferenceCount">—</span> 文</p>
+    <p class="muted">化学用語: <span id="glossaryCount">—</span> 件</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+
+/* =================== State =================== */
+const state = {
+  rules: [],
+  starter: { items: [] },
+  conference: { items: [] },
+  glossary: { items: [] },
+  apiKey: localStorage.getItem('aei_api_key') || '',
+  selectedCategories: new Set(),
+  drill: { items: [], idx: 0, playing: false, paused: false, speed: 1.0, startedAt: 0, drivingMode: false, autoAdvanceTimer: null },
+  shadow: { items: [], idx: 0, recording: false, lastRecognized: '' },
+  log: JSON.parse(localStorage.getItem('aei_log') || '{"sessions":[],"weakness":{},"shadowAttempts":[]}'),
+  voices: [],
+  settings: JSON.parse(localStorage.getItem('aei_settings') || '{"voice":"","speed":1.0,"shadowDelay":3,"autoAdvance":3000}'),
+  recognition: null,
+  voiceCommandRecognition: null
+};
+
+/* =================== Toast =================== */
+function toast(msg, ms=2000){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(()=>t.classList.remove('show'), ms);
+}
+
+/* =================== Data loading =================== */
+async function loadData(){
+  try {
+    const [r, s, c, g] = await Promise.all([
+      fetch('data/liaison-rules.json').then(r=>r.json()),
+      fetch('data/starter-pack.json').then(r=>r.json()),
+      fetch('data/conference-pack.json').then(r=>r.json()),
+      fetch('data/chemistry-glossary.json').then(r=>r.json())
+    ]);
+    state.rules = r.rules;
+    state.starter = s;
+    state.conference = c;
+    state.glossary = g;
+
+    document.getElementById('rulesCount').textContent = r.rules.length;
+    document.getElementById('starterCount').textContent = s.items.length;
+    document.getElementById('conferenceCount').textContent = c.items.length;
+    document.getElementById('glossaryCount').textContent = g.items.length;
+
+    renderCategoryGrid();
+    renderShadowCategorySelect();
+    renderGlossary();
+    renderDashboard();
+  } catch(e){
+    toast('データ読み込み失敗: ' + e.message, 4000);
+    console.error(e);
+  }
+}
+
+/* =================== Liaison analyzer =================== */
+function analyzeLiaison(text){
+  const original = text.trim();
+  if (!original) return null;
+
+  let lowered = original.toLowerCase();
+  const applied = [];
+  let spoken = lowered;
+
+  for (const rule of state.rules){
+    try {
+      const re = new RegExp(rule.pattern, 'gi');
+      if (re.test(lowered)){
+        applied.push(rule);
+        spoken = spoken.replace(new RegExp(rule.pattern, 'gi'), rule.replacement || '$&');
+      }
+    } catch(e){ console.warn('Bad rule', rule.id, e); }
+  }
+
+  const ipaHints = applied.filter(r=>r.ipa).map(r=>`${r.replacement || ''}${r.ipa ? ' '+r.ipa : ''}`).join(' / ');
+
+  return { original, spoken, applied, ipaHints };
+}
+
+function renderAnalysis(a){
+  if (!a) { document.getElementById('analyzeResult').innerHTML = ''; return; }
+
+  const ruleHtml = a.applied.length === 0
+    ? '<p class="muted">辞書ルールに該当する音変化は検出されませんでした。APIキー設定でAIによる詳細解析が可能です。</p>'
+    : a.applied.map(r => `
+        <div class="rule-item">
+          <strong>${escapeHtml(r.id)}</strong> <span class="rule-chip">${r.category}</span><br>
+          ${r.ipa ? '<code style="color:#6ee7b7">'+escapeHtml(r.ipa)+'</code>' : ''}
+          ${r.explain ? '<br><span style="color:var(--sub)">'+escapeHtml(r.explain)+'</span>' : ''}
+        </div>`).join('');
+
+  document.getElementById('analyzeResult').innerHTML = `
+    <div class="analysis-result">
+      <div class="analysis-original">📝 ${escapeHtml(a.original)}</div>
+      <div class="analysis-spoken">🗣️ ${escapeHtml(a.spoken)}</div>
+      ${a.ipaHints ? '<div class="analysis-ipa">'+escapeHtml(a.ipaHints)+'</div>' : ''}
+      <div class="rule-list">
+        <p class="muted">適用された音変化ルール (${a.applied.length}件):</p>
+        ${ruleHtml}
+      </div>
+    </div>
+  `;
+
+  // log weakness
+  for (const r of a.applied){
+    state.log.weakness[r.id] = (state.log.weakness[r.id] || 0) + 1;
+  }
+  saveLog();
+  document.getElementById('speakAnalyzedBtn').style.display = 'flex';
+}
+
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+/* =================== TTS =================== */
+function loadVoices(){
+  state.voices = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
+  const sel = document.getElementById('voiceSelect');
+  sel.innerHTML = state.voices.map(v => `<option value="${v.name}" ${v.name===state.settings.voice?'selected':''}>${v.name} (${v.lang})</option>`).join('');
+  if (!state.settings.voice && state.voices.length) state.settings.voice = state.voices[0].name;
+}
+
+function speak(text, opts={}){
+  return new Promise((resolve, reject) => {
+    if (!text) { resolve(); return; }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    const voice = state.voices.find(v => v.name === state.settings.voice) || state.voices[0];
+    if (voice) u.voice = voice;
+    u.rate = opts.rate || state.drill.speed || 1.0;
+    u.pitch = 1.0;
+    u.lang = voice ? voice.lang : 'en-US';
+    u.onend = resolve;
+    u.onerror = (e) => { console.warn('TTS err', e); resolve(); };
+    speechSynthesis.speak(u);
+
+    // Media Session API for Bluetooth/lockscreen
+    if ('mediaSession' in navigator) {
+      navigator.mediaSession.metadata = new MediaMetadata({ title: text.slice(0, 50), artist: 'AI英語イマージョン' });
+      navigator.mediaSession.setActionHandler('nexttrack', () => drillNext());
+      navigator.mediaSession.setActionHandler('previoustrack', () => drillPrev());
+      navigator.mediaSession.setActionHandler('play', () => drillPlayPause());
+      navigator.mediaSession.setActionHandler('pause', () => drillPlayPause());
+    }
+  });
+}
+
+/* =================== STT =================== */
+function getRecognition(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return null;
+  const r = new SR();
+  r.lang = 'en-US';
+  r.continuous = false;
+  r.interimResults = false;
+  return r;
+}
+
+function recognizeOnce(timeoutMs=8000){
+  return new Promise((resolve) => {
+    const r = getRecognition();
+    if (!r) { resolve(null); return; }
+    let done = false;
+    const finish = (txt) => { if (done) return; done = true; try { r.stop(); } catch(e){} resolve(txt); };
+    r.onresult = (ev) => finish(ev.results[0][0].transcript);
+    r.onerror = () => finish(null);
+    r.onend = () => finish(null);
+    try { r.start(); } catch(e){ finish(null); }
+    setTimeout(()=>finish(null), timeoutMs);
+  });
+}
+
+/* =================== Voice commands (continuous) =================== */
+function startVoiceCommands(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { toast('音声認識非対応のブラウザです', 3000); return; }
+  if (state.voiceCommandRecognition) try { state.voiceCommandRecognition.stop(); } catch(e){}
+  const r = new SR();
+  r.lang = 'en-US';
+  r.continuous = true;
+  r.interimResults = false;
+  r.onresult = (ev) => {
+    const last = ev.results[ev.results.length-1][0].transcript.toLowerCase().trim();
+    handleVoiceCommand(last);
+  };
+  r.onerror = (e) => { console.warn('voice cmd err', e); };
+  r.onend = () => { if (state.drill.drivingMode) try { r.start(); } catch(e){} };
+  try { r.start(); state.voiceCommandRecognition = r; document.getElementById('voiceStatus').classList.add('listening'); } catch(e){ console.warn(e); }
+}
+
+function stopVoiceCommands(){
+  if (state.voiceCommandRecognition) try { state.voiceCommandRecognition.stop(); } catch(e){}
+  state.voiceCommandRecognition = null;
+  document.getElementById('voiceStatus').classList.remove('listening');
+}
+
+function handleVoiceCommand(t){
+  if (/\b(next|skip)\b/.test(t)) drillNext();
+  else if (/\b(repeat|again)\b/.test(t)) drillRepeat();
+  else if (/\bslow(er)?\b/.test(t)) setSpeed(Math.max(0.7, state.drill.speed - 0.15));
+  else if (/\bfast(er)?\b/.test(t)) setSpeed(Math.min(1.3, state.drill.speed + 0.15));
+  else if (/\b(stop|pause)\b/.test(t)) drillPlayPause();
+  else if (/\b(previous|back)\b/.test(t)) drillPrev();
+}
+
+/* =================== Drill =================== */
+function buildDrillItems(){
+  const cats = state.selectedCategories;
+  const all = [...state.starter.items, ...state.conference.items];
+  let pool = all.filter(it => cats.has(it.category));
+  // shuffle
+  for (let i = pool.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i+1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  state.drill.items = pool.slice(0, 30);
+  state.drill.idx = 0;
+}
+
+function startDrill(driving=false){
+  if (state.selectedCategories.size === 0) { toast('カテゴリを1つ以上選んでください'); return; }
+  buildDrillItems();
+  if (state.drill.items.length === 0) { toast('該当例文がありません'); return; }
+  state.drill.drivingMode = driving;
+  state.drill.playing = true;
+  state.drill.paused = false;
+  state.drill.startedAt = Date.now();
+  state.drill.speed = state.settings.speed || 1.0;
+  document.querySelectorAll('.speed-btn').forEach(b=>b.classList.toggle('active', parseFloat(b.dataset.speed)===state.drill.speed));
+  document.getElementById('drillSetup').style.display = 'none';
+  document.getElementById('drillActive').style.display = 'block';
+  if (driving) {
+    document.body.classList.add('driving-mode');
+    document.getElementById('voiceStatus').style.display = 'flex';
+    requestWakeLock();
+    startVoiceCommands();
+  }
+  playCurrent();
+}
+
+function stopDrill(){
+  state.drill.playing = false;
+  state.drill.paused = false;
+  speechSynthesis.cancel();
+  if (state.drill.autoAdvanceTimer) clearTimeout(state.drill.autoAdvanceTimer);
+  stopVoiceCommands();
+  document.body.classList.remove('driving-mode');
+  document.getElementById('voiceStatus').style.display = 'none';
+  document.getElementById('drillSetup').style.display = 'block';
+  document.getElementById('drillActive').style.display = 'none';
+
+  // log session
+  const minutes = Math.floor((Date.now() - state.drill.startedAt) / 60000);
+  state.log.sessions.push({ ts: Date.now(), minutes, count: state.drill.idx + 1, mode: 'drill' });
+  saveLog();
+  renderDashboard();
+  releaseWakeLock();
+}
+
+async function playCurrent(){
+  if (!state.drill.playing || state.drill.paused) return;
+  const it = state.drill.items[state.drill.idx];
+  if (!it){ stopDrill(); toast('完了しました 🎉', 3000); return; }
+
+  document.getElementById('drillText').textContent = it.text;
+  document.getElementById('drillSpoken').textContent = it.spoken || '';
+  document.getElementById('drillIpa').textContent = it.ipa || '';
+  document.getElementById('drillJp').textContent = it.jp || '';
+  document.getElementById('drillProgressText').textContent = `${state.drill.idx+1} / ${state.drill.items.length}`;
+  document.getElementById('drillProgressFill').style.width = `${(state.drill.idx+1) / state.drill.items.length * 100}%`;
+  updateElapsed();
+
+  await speak(it.text, { rate: state.drill.speed });
+  if (!state.drill.playing || state.drill.paused) return;
+
+  // shadow pause
+  await sleep(state.settings.autoAdvance || 3000);
+  if (!state.drill.playing || state.drill.paused) return;
+
+  // re-speak at 1.0
+  await speak(it.text, { rate: Math.max(state.drill.speed, 1.0) });
+  if (!state.drill.playing || state.drill.paused) return;
+
+  state.drill.idx++;
+  state.drill.autoAdvanceTimer = setTimeout(playCurrent, 800);
+}
+
+function drillNext(){ if (state.drill.autoAdvanceTimer) clearTimeout(state.drill.autoAdvanceTimer); speechSynthesis.cancel(); state.drill.idx++; if (state.drill.idx >= state.drill.items.length) { stopDrill(); return; } playCurrent(); }
+function drillPrev(){ if (state.drill.autoAdvanceTimer) clearTimeout(state.drill.autoAdvanceTimer); speechSynthesis.cancel(); state.drill.idx = Math.max(0, state.drill.idx-1); playCurrent(); }
+function drillRepeat(){ if (state.drill.autoAdvanceTimer) clearTimeout(state.drill.autoAdvanceTimer); speechSynthesis.cancel(); playCurrent(); }
+function drillPlayPause(){
+  state.drill.paused = !state.drill.paused;
+  const btn = document.getElementById('drillPlayPauseBtn');
+  if (state.drill.paused){
+    speechSynthesis.cancel();
+    if (state.drill.autoAdvanceTimer) clearTimeout(state.drill.autoAdvanceTimer);
+    btn.textContent = '▶ 再生';
+  } else {
+    btn.textContent = '⏸ 一時停止';
+    playCurrent();
+  }
+}
+function setSpeed(s){
+  state.drill.speed = s;
+  document.querySelectorAll('.speed-btn').forEach(b=>b.classList.toggle('active', parseFloat(b.dataset.speed)===s));
+  toast(`速度 ${s}x`);
+}
+function updateElapsed(){
+  const sec = Math.floor((Date.now() - state.drill.startedAt) / 1000);
+  document.getElementById('drillElapsed').textContent = `${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;
+}
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+/* =================== Shadow =================== */
+function renderShadowCategorySelect(){
+  const cats = collectCategories();
+  const sel = document.getElementById('shadowCategory');
+  sel.innerHTML = '<option value="">— カテゴリ未選択 —</option>' +
+    cats.map(c => `<option value="${c.key}">${c.label} (${c.count})</option>`).join('');
+  sel.onchange = () => {
+    const key = sel.value;
+    if (!key){ state.shadow.items = []; return; }
+    state.shadow.items = [...state.starter.items, ...state.conference.items].filter(i=>i.category===key);
+    state.shadow.idx = 0;
+    renderShadowItem();
+  };
+}
+function renderShadowItem(){
+  const it = state.shadow.items[state.shadow.idx];
+  if (!it){
+    document.getElementById('shadowText').textContent = '完了 🎉';
+    document.getElementById('shadowSpoken').textContent = '';
+    document.getElementById('shadowJp').textContent = '';
+    return;
+  }
+  document.getElementById('shadowText').textContent = it.text;
+  document.getElementById('shadowSpoken').textContent = it.spoken || '';
+  document.getElementById('shadowJp').textContent = it.jp || '';
+  document.getElementById('shadowResult').innerHTML = '';
+}
+async function shadowPlay(){
+  const it = state.shadow.items[state.shadow.idx];
+  if (!it) return;
+  await speak(it.text, { rate: 0.9 });
+}
+async function shadowRecord(){
+  const it = state.shadow.items[state.shadow.idx];
+  if (!it){ toast('カテゴリを選んでください'); return; }
+  const btn = document.getElementById('shadowRecordBtn');
+  btn.textContent = '🎤 認識中...';
+  btn.disabled = true;
+  const got = await recognizeOnce();
+  btn.textContent = '🎤 録音';
+  btn.disabled = false;
+  if (got === null){ toast('認識できませんでした (HTTPS必須)', 3000); return; }
+  const score = compareSpeech(it.text, got);
+  state.log.shadowAttempts.push({ ts: Date.now(), target: it.text, got, score });
+  saveLog();
+  document.getElementById('shadowResult').innerHTML = `
+    <div class="card" style="margin-top:10px">
+      <p class="muted">あなたの発話:</p>
+      <p style="font-size:1rem;margin-bottom:8px">${escapeHtml(got)}</p>
+      <p class="muted">一致度: <strong style="color:${score>=80?'var(--success)':score>=50?'var(--warning)':'var(--danger)'}">${score}%</strong></p>
+    </div>`;
+}
+function compareSpeech(target, got){
+  const norm = s => s.toLowerCase().replace(/[^a-z0-9 ]/g,'').split(/\s+/).filter(Boolean);
+  const a = norm(target), b = norm(got);
+  if (!a.length) return 0;
+  const setB = new Set(b);
+  let hit = 0;
+  for (const w of a) if (setB.has(w)) hit++;
+  return Math.round(hit / a.length * 100);
+}
+
+/* =================== Glossary =================== */
+function renderGlossary(filter=''){
+  const list = document.getElementById('glossaryList');
+  const items = state.glossary.items.filter(g =>
+    !filter || g.term.toLowerCase().includes(filter.toLowerCase()) || (g.jp || '').includes(filter)
+  );
+  list.innerHTML = items.map(g => `
+    <div class="term-row">
+      <div class="t">
+        <span>${escapeHtml(g.term)}</span>
+        <button data-term="${escapeHtml(g.term)}">🔊</button>
+      </div>
+      <div class="ipa">${escapeHtml(g.ipa || '')}</div>
+      <div class="jp">${escapeHtml(g.jp || '')}</div>
+      ${g.tip ? '<div class="tip">💡 '+escapeHtml(g.tip)+'</div>' : ''}
+    </div>`).join('');
+  list.querySelectorAll('button[data-term]').forEach(b => b.onclick = () => speak(b.dataset.term, { rate: 0.85 }));
+}
+
+/* =================== Categories =================== */
+function collectCategories(){
+  const m = new Map();
+  for (const i of state.starter.items) m.set(i.category, (m.get(i.category)||0)+1);
+  for (const i of state.conference.items) m.set(i.category, (m.get(i.category)||0)+1);
+  const labels = {
+    greeting:'挨拶', travel:'出張・旅行', work:'仕事一般', restaurant:'レストラン', directions:'道案内', smalltalk:'雑談',
+    presenting:'発表', qa_buying_time:'Q&A時間稼ぎ', qa_answering:'Q&A回答', qa_pushback:'Q&A反論',
+    qa_unknown:'Q&Aわからない', poster:'ポスター', collaboration:'共同研究', vendor:'装置メーカー', rebuttal:'査読rebuttal'
+  };
+  return [...m.entries()].map(([k,v]) => ({ key:k, label: labels[k]||k, count:v }));
+}
+function renderCategoryGrid(){
+  const grid = document.getElementById('categoryGrid');
+  const cats = collectCategories();
+  grid.innerHTML = cats.map(c => `
+    <button class="cat-card" data-cat="${c.key}">
+      ${c.label}
+      <span class="count">${c.count}文</span>
+    </button>`).join('');
+  grid.querySelectorAll('.cat-card').forEach(b => {
+    b.onclick = () => {
+      const k = b.dataset.cat;
+      if (state.selectedCategories.has(k)){ state.selectedCategories.delete(k); b.classList.remove('selected'); }
+      else { state.selectedCategories.add(k); b.classList.add('selected'); }
+      const has = state.selectedCategories.size > 0;
+      document.getElementById('startDrillBtn').disabled = !has;
+      document.getElementById('startDrillHandsfreeBtn').disabled = !has;
+    };
+  });
+}
+
+/* =================== Dashboard =================== */
+function renderDashboard(){
+  const total = state.log.sessions.reduce((s,x)=>s+(x.count||0), 0)
+              + state.log.shadowAttempts.length;
+  document.getElementById('statTotal').textContent = total;
+
+  // streak
+  const days = new Set(state.log.sessions.concat(state.log.shadowAttempts).map(x => new Date(x.ts).toDateString()));
+  let streak = 0; const d = new Date();
+  while (days.has(d.toDateString())){ streak++; d.setDate(d.getDate()-1); }
+  document.getElementById('statStreak').textContent = streak;
+
+  // today minutes
+  const today = new Date().toDateString();
+  const todayMin = state.log.sessions.filter(s => new Date(s.ts).toDateString() === today).reduce((s,x)=>s+(x.minutes||0), 0);
+  document.getElementById('statMinutes').textContent = todayMin;
+
+  // shadow accuracy
+  const recent = state.log.shadowAttempts.slice(-20);
+  if (recent.length){
+    const avg = Math.round(recent.reduce((s,x)=>s+x.score, 0) / recent.length);
+    document.getElementById('statAccuracy').textContent = avg + '%';
+  }
+
+  // weakness
+  const weakness = Object.entries(state.log.weakness).sort((a,b)=>b[1]-a[1]).slice(0,15);
+  document.getElementById('weaknessList').innerHTML = weakness.length
+    ? weakness.map(([k,v]) => {
+        const r = state.rules.find(x=>x.id===k);
+        return `<div class="weakness-row"><span class="pat">${escapeHtml(k)}<br><span style="font-size:.7rem;color:var(--sub)">${r ? escapeHtml(r.explain || r.category || '') : ''}</span></span><span class="cnt">${v}回</span></div>`;
+      }).join('')
+    : '<p class="muted">まだデータがありません。解析・ドリルを使うと蓄積されます。</p>';
+}
+
+function saveLog(){ localStorage.setItem('aei_log', JSON.stringify(state.log)); }
+function saveSettings(){ localStorage.setItem('aei_settings', JSON.stringify(state.settings)); }
+
+/* =================== Wake Lock =================== */
+let wakeLock = null;
+async function requestWakeLock(){
+  if (!('wakeLock' in navigator)) return;
+  try { wakeLock = await navigator.wakeLock.request('screen'); } catch(e){ console.warn(e); }
+}
+function releaseWakeLock(){ if (wakeLock) try { wakeLock.release(); } catch(e){} wakeLock = null; }
+
+/* =================== UI wiring =================== */
+function showView(name){
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.dataset.viewName === name));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.view === name));
+}
+
+function bindUI(){
+  document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => showView(b.dataset.view));
+
+  document.getElementById('analyzeBtn').onclick = () => {
+    const t = document.getElementById('analyzeInput').value;
+    const a = analyzeLiaison(t);
+    renderAnalysis(a);
+  };
+  document.getElementById('speakAnalyzedBtn').onclick = () => {
+    const t = document.getElementById('analyzeInput').value;
+    if (t) speak(t.trim(), { rate: 0.9 });
+  };
+
+  document.getElementById('startDrillBtn').onclick = () => startDrill(false);
+  document.getElementById('startDrillHandsfreeBtn').onclick = () => startDrill(true);
+  document.getElementById('drillNextBtn').onclick = drillNext;
+  document.getElementById('drillPrevBtn').onclick = drillPrev;
+  document.getElementById('drillRepeatBtn').onclick = drillRepeat;
+  document.getElementById('drillPlayPauseBtn').onclick = drillPlayPause;
+  document.getElementById('drillStopBtn').onclick = stopDrill;
+  document.querySelectorAll('.speed-btn').forEach(b => b.onclick = () => setSpeed(parseFloat(b.dataset.speed)));
+
+  document.getElementById('shadowPlayBtn').onclick = shadowPlay;
+  document.getElementById('shadowRecordBtn').onclick = shadowRecord;
+  document.getElementById('shadowNextBtn').onclick = () => { state.shadow.idx++; renderShadowItem(); };
+
+  document.getElementById('glossarySearch').oninput = (e) => renderGlossary(e.target.value);
+
+  document.getElementById('saveApiKeyBtn').onclick = () => {
+    const v = document.getElementById('apiKeyInput').value.trim();
+    if (!v.startsWith('sk-ant-')){ toast('Anthropic キーは sk-ant- で始まります'); return; }
+    state.apiKey = v;
+    localStorage.setItem('aei_api_key', v);
+    refreshApiStatus();
+    toast('APIキー保存');
+  };
+  document.getElementById('clearApiKeyBtn').onclick = () => {
+    state.apiKey = '';
+    localStorage.removeItem('aei_api_key');
+    document.getElementById('apiKeyInput').value = '';
+    refreshApiStatus();
+    toast('APIキー削除');
+  };
+
+  document.getElementById('voiceSelect').onchange = (e) => { state.settings.voice = e.target.value; saveSettings(); };
+  document.getElementById('defaultSpeedSelect').onchange = (e) => { state.settings.speed = parseFloat(e.target.value); saveSettings(); };
+  document.getElementById('shadowDelay').onchange = (e) => { state.settings.shadowDelay = parseInt(e.target.value)||3; saveSettings(); };
+  document.getElementById('autoAdvanceSelect').onchange = (e) => { state.settings.autoAdvance = parseInt(e.target.value); saveSettings(); };
+  document.getElementById('testVoiceBtn').onclick = () => speak('Hello, this is a voice test. Did you hear me clearly?', { rate: 1.0 });
+
+  document.getElementById('exportLogBtn').onclick = () => {
+    const blob = new Blob([JSON.stringify(state.log, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `aei-log-${Date.now()}.json`; a.click();
+    URL.revokeObjectURL(url);
+  };
+  document.getElementById('resetLogBtn').onclick = () => {
+    if (!confirm('全履歴を削除します。よろしいですか？')) return;
+    state.log = { sessions: [], weakness: {}, shadowAttempts: [] };
+    saveLog();
+    renderDashboard();
+    toast('履歴をリセットしました');
+  };
+}
+
+function refreshApiStatus(){
+  const dot = document.getElementById('apiDot');
+  const lbl = document.getElementById('apiLabel');
+  if (state.apiKey){
+    dot.classList.add('api-on');
+    lbl.textContent = 'AIモード';
+  } else {
+    dot.classList.remove('api-on');
+    lbl.textContent = '無料モード';
+  }
+}
+
+/* =================== Init =================== */
+async function init(){
+  bindUI();
+  if ('speechSynthesis' in window){
+    speechSynthesis.onvoiceschanged = loadVoices;
+    loadVoices();
+  }
+  await loadData();
+  refreshApiStatus();
+  if (state.settings.voice) {
+    setTimeout(loadVoices, 500);
+  }
+  // PWA service worker
+  if ('serviceWorker' in navigator){
+    navigator.serviceWorker.register('service-worker.js').catch(e => console.warn('SW failed', e));
+  }
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>

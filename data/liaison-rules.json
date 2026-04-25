@@ -1,0 +1,323 @@
+{
+  "version": "1.0.0",
+  "description": "English liaison / sound-change rules. Each rule has a regex pattern matched against word-pair-lowercased text and a description in Japanese.",
+  "categories": {
+    "linking": "連結（リエゾン）— 子音+母音、母音+母音",
+    "assimilation": "同化 — 隣接音が影響しあって変化",
+    "elision": "脱落 — 音が消える",
+    "flapT": "フラップT — tやdがdに近い軽い弾き音に",
+    "weakForm": "弱形 — 機能語が弱く曖昧母音化",
+    "contraction": "短縮形 — going to → gonna 等"
+  },
+  "rules": [
+    {
+      "id": "want-to",
+      "pattern": "\\bwant to\\b",
+      "replacement": "wanna",
+      "ipa": "/ˈwɑːnə/",
+      "category": "contraction",
+      "explain": "want to → wanna。tが脱落しaが弱母音schwaに"
+    },
+    {
+      "id": "going-to",
+      "pattern": "\\bgoing to\\b",
+      "replacement": "gonna",
+      "ipa": "/ˈɡʌnə/",
+      "category": "contraction",
+      "explain": "going to → gonna。連続する語尾と語頭が一気に弱化"
+    },
+    {
+      "id": "got-to",
+      "pattern": "\\bgot to\\b",
+      "replacement": "gotta",
+      "ipa": "/ˈɡɑːɾə/",
+      "category": "contraction",
+      "explain": "got to → gotta。tがフラップTに"
+    },
+    {
+      "id": "have-to",
+      "pattern": "\\bhave to\\b",
+      "replacement": "hafta",
+      "ipa": "/ˈhæftə/",
+      "category": "assimilation",
+      "explain": "have to → hafta。有声/v/が無声/f/に同化"
+    },
+    {
+      "id": "has-to",
+      "pattern": "\\bhas to\\b",
+      "replacement": "hasta",
+      "ipa": "/ˈhæstə/",
+      "category": "assimilation",
+      "explain": "has to → hasta。/z/が無声/s/に同化"
+    },
+    {
+      "id": "used-to",
+      "pattern": "\\bused to\\b",
+      "replacement": "useta",
+      "ipa": "/ˈjuːstə/",
+      "category": "assimilation",
+      "explain": "used to → useta。/d/が無声化＆連結"
+    },
+    {
+      "id": "supposed-to",
+      "pattern": "\\bsupposed to\\b",
+      "replacement": "sposeta",
+      "ipa": "/səˈpoʊstə/",
+      "category": "assimilation",
+      "explain": "supposed to → sposeta"
+    },
+    {
+      "id": "kind-of",
+      "pattern": "\\bkind of\\b",
+      "replacement": "kinda",
+      "ipa": "/ˈkaɪndə/",
+      "category": "contraction",
+      "explain": "kind of → kinda"
+    },
+    {
+      "id": "sort-of",
+      "pattern": "\\bsort of\\b",
+      "replacement": "sorta",
+      "ipa": "/ˈsɔːrtə/",
+      "category": "contraction",
+      "explain": "sort of → sorta"
+    },
+    {
+      "id": "lot-of",
+      "pattern": "\\blot of\\b",
+      "replacement": "lotta",
+      "ipa": "/ˈlɑːɾə/",
+      "category": "contraction",
+      "explain": "lot of → lotta"
+    },
+    {
+      "id": "out-of",
+      "pattern": "\\bout of\\b",
+      "replacement": "outta",
+      "ipa": "/ˈaʊɾə/",
+      "category": "contraction",
+      "explain": "out of → outta"
+    },
+    {
+      "id": "let-me",
+      "pattern": "\\blet me\\b",
+      "replacement": "lemme",
+      "ipa": "/ˈlɛmi/",
+      "category": "assimilation",
+      "explain": "let me → lemme。/t/が/m/に同化"
+    },
+    {
+      "id": "give-me",
+      "pattern": "\\bgive me\\b",
+      "replacement": "gimme",
+      "ipa": "/ˈɡɪmi/",
+      "category": "assimilation",
+      "explain": "give me → gimme"
+    },
+    {
+      "id": "did-you",
+      "pattern": "\\bdid you\\b",
+      "replacement": "didja",
+      "ipa": "/ˈdɪdʒə/",
+      "category": "assimilation",
+      "explain": "did + you → didja。/d/+/j/が/dʒ/に"
+    },
+    {
+      "id": "would-you",
+      "pattern": "\\bwould you\\b",
+      "replacement": "wouldja",
+      "ipa": "/ˈwʊdʒə/",
+      "category": "assimilation",
+      "explain": "would + you → wouldja"
+    },
+    {
+      "id": "could-you",
+      "pattern": "\\bcould you\\b",
+      "replacement": "couldja",
+      "ipa": "/ˈkʊdʒə/",
+      "category": "assimilation",
+      "explain": "could + you → couldja"
+    },
+    {
+      "id": "should-you",
+      "pattern": "\\bshould you\\b",
+      "replacement": "shouldja",
+      "ipa": "/ˈʃʊdʒə/",
+      "category": "assimilation",
+      "explain": "should + you → shouldja"
+    },
+    {
+      "id": "what-are-you",
+      "pattern": "\\bwhat are you\\b",
+      "replacement": "whaddaya",
+      "ipa": "/ˈwʌɾəjə/",
+      "category": "flapT",
+      "explain": "what + are + you → whaddaya。tがフラップTに"
+    },
+    {
+      "id": "do-you",
+      "pattern": "\\bdo you\\b",
+      "replacement": "d'ya",
+      "ipa": "/dʒə/",
+      "category": "contraction",
+      "explain": "do + you → d'ya"
+    },
+    {
+      "id": "got-you",
+      "pattern": "\\bgot you\\b",
+      "replacement": "gotcha",
+      "ipa": "/ˈɡɑːtʃə/",
+      "category": "assimilation",
+      "explain": "got + you → gotcha。/t/+/j/が/tʃ/に"
+    },
+    {
+      "id": "what-you",
+      "pattern": "\\bwhat you\\b",
+      "replacement": "whatcha",
+      "ipa": "/ˈwʌtʃə/",
+      "category": "assimilation",
+      "explain": "what + you → whatcha"
+    },
+    {
+      "id": "miss-you",
+      "pattern": "\\bmiss you\\b",
+      "replacement": "mishu",
+      "ipa": "/ˈmɪʃu/",
+      "category": "assimilation",
+      "explain": "miss + you → mishu。/s/+/j/が/ʃ/に"
+    },
+    {
+      "id": "is-she",
+      "pattern": "\\bis she\\b",
+      "replacement": "ishe",
+      "ipa": "/ˈɪʃi/",
+      "category": "assimilation",
+      "explain": "is + she → ishe。/z/+/ʃ/が/ʃ/に"
+    },
+    {
+      "id": "and-weak",
+      "pattern": "\\band\\b",
+      "replacement": "an'",
+      "ipa": "/ən/",
+      "category": "weakForm",
+      "explain": "andは弱形/ən/または/n/。dは大体落ちる"
+    },
+    {
+      "id": "of-weak",
+      "pattern": "\\bof\\b",
+      "replacement": "uh",
+      "ipa": "/əv/",
+      "category": "weakForm",
+      "explain": "ofは弱形/əv/。文末以外ほぼschwa"
+    },
+    {
+      "id": "to-weak",
+      "pattern": "\\bto\\b",
+      "replacement": "tuh",
+      "ipa": "/tə/",
+      "category": "weakForm",
+      "explain": "toは弱形/tə/"
+    },
+    {
+      "id": "for-weak",
+      "pattern": "\\bfor\\b",
+      "replacement": "fer",
+      "ipa": "/fər/",
+      "category": "weakForm",
+      "explain": "forは弱形/fər/"
+    },
+    {
+      "id": "you-weak",
+      "pattern": "\\byou\\b",
+      "replacement": "ya",
+      "ipa": "/jə/",
+      "category": "weakForm",
+      "explain": "youは弱形/jə/"
+    },
+    {
+      "id": "him-weak",
+      "pattern": "\\bhim\\b",
+      "replacement": "'im",
+      "ipa": "/ɪm/",
+      "category": "weakForm",
+      "explain": "himはh脱落で/ɪm/"
+    },
+    {
+      "id": "her-weak",
+      "pattern": "\\bher\\b",
+      "replacement": "'er",
+      "ipa": "/ər/",
+      "category": "weakForm",
+      "explain": "herはh脱落で/ər/"
+    },
+    {
+      "id": "them-weak",
+      "pattern": "\\bthem\\b",
+      "replacement": "'em",
+      "ipa": "/əm/",
+      "category": "weakForm",
+      "explain": "themは/əm/。thが落ちる"
+    },
+    {
+      "id": "flap-water",
+      "pattern": "\\bwater\\b",
+      "replacement": "wadder",
+      "ipa": "/ˈwɔːɾər/",
+      "category": "flapT",
+      "explain": "母音間のtはフラップT(/ɾ/)。water → wadder"
+    },
+    {
+      "id": "flap-better",
+      "pattern": "\\bbetter\\b",
+      "replacement": "bedder",
+      "ipa": "/ˈbɛɾər/",
+      "category": "flapT",
+      "explain": "better → bedder。フラップT"
+    },
+    {
+      "id": "flap-letter",
+      "pattern": "\\bletter\\b",
+      "replacement": "ledder",
+      "ipa": "/ˈlɛɾər/",
+      "category": "flapT"
+    },
+    {
+      "id": "flap-little",
+      "pattern": "\\blittle\\b",
+      "replacement": "liddle",
+      "ipa": "/ˈlɪɾl̩/",
+      "category": "flapT"
+    },
+    {
+      "id": "flap-getting",
+      "pattern": "\\bgetting\\b",
+      "replacement": "gedding",
+      "ipa": "/ˈɡɛɾɪŋ/",
+      "category": "flapT"
+    },
+    {
+      "id": "ing-elision",
+      "pattern": "([a-z])ing\\b",
+      "replacement": "$1in'",
+      "ipa": "/ɪn/",
+      "category": "elision",
+      "explain": "-ingの最後のgはくだけた発話でしばしば脱落 (-in')"
+    },
+    {
+      "id": "linking-an-apple",
+      "pattern": "\\ban (a|e|i|o|u)",
+      "replacement": "an_$1",
+      "ipa": "/ən_V/",
+      "category": "linking",
+      "explain": "an + 母音 → 連結。an apple → an_apple"
+    },
+    {
+      "id": "linking-the-end",
+      "pattern": "\\bthe end\\b",
+      "replacement": "the_end",
+      "ipa": "/ði_ɛnd/",
+      "category": "linking",
+      "explain": "the + 母音 → /ði/に変わって連結"
+    }
+  ]
+}
